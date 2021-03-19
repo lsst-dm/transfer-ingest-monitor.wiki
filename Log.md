@@ -4,9 +4,9 @@ Log
 2020/03/19
 ---------------------------------------
 
-Basic functionality of the `observing_monitor.py` script has been demonstrated, with the output served as a webpage via an `nginx` deployment (see comnmit https://github.com/lsst-dm/transfer-ingest-monitor/commit/5a4a39424e0fc1b29f44e4c16790ccd7464de542). 
+Basic functionality of the `observing_monitor.py` script has been demonstrated, with the output served as a webpage via an `nginx` deployment (see commit https://github.com/lsst-dm/transfer-ingest-monitor/commit/5a4a39424e0fc1b29f44e4c16790ccd7464de542). 
 
-The lack of ingress available on the NTS prevents viewing this webpage outside the cluster, unfortunately, so the best we can do is a curl command as shown below:
+The lack of ingress available on the NTS prevents viewing this webpage outside the cluster, unfortunately, so the best we can do is a curl command as shown below.
 
 Execute the test script in the monitor deployment pod:
 ```
