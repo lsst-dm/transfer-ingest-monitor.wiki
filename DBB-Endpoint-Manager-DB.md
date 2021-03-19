@@ -71,3 +71,29 @@ Referenced by:
     TABLE "nts_comcam_gen3_file_events" CONSTRAINT "nts_comcam_gen3_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES nts_comcam_files(id)
 
 ```
+
+Describe the schema of multiple tables:
+```
+lsstdb1=> SELECT 
+   table_name, 
+   column_name, 
+   data_type 
+FROM 
+   information_schema.columns
+WHERE 
+   table_name LIKE 'nts_%_files';
+    table_name    | column_name |        data_type         
+------------------+-------------+--------------------------
+ nts_auxtel_files | id          | bigint
+ nts_auxtel_files | relpath     | character varying
+ nts_auxtel_files | filename    | character varying
+ nts_auxtel_files | checksum    | character varying
+ nts_auxtel_files | added_on    | timestamp with time zone
+ nts_auxtel_files | size_bytes  | bigint
+ nts_comcam_files | id          | bigint
+ nts_comcam_files | relpath     | character varying
+ nts_comcam_files | filename    | character varying
+ nts_comcam_files | checksum    | character varying
+ nts_comcam_files | added_on    | timestamp with time zone
+ nts_comcam_files | size_bytes  | bigint
+```
