@@ -1,1 +1,4 @@
-Welcome to the transfer-ingest-monitor wiki!
+Transfer and Ingest Monitor
+======================================
+
+The Transfer and Ingest Monitor (TIM) provides a data transfer and ingest monitoring service for the Vera C. Rubin Observatory Legacy Survey of Space and Time (LSST).
