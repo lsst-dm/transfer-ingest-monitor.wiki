@@ -1,6 +1,39 @@
 Meeting Notes
 ====================================
 
+2020/03/22 Meeting
+------------------------------------
+
+Instrument data sources (ordered by descending priority):
+
+* AuxTel (summit)
+  * CCS
+  * Archiver
+* ComCam (base)
+  * CCS
+  * Archiver
+* BOT (SLAC)
+* AuxTel_NCSA (test stand)
+* ComCam_NCSA (test stand)
+
+The DBB Endpoint Manager at NCSA records arrival and ingest info from all sources except for AuxTel:CCS and ComCam:CCS.
+
+- Desired metrics:
+  - [ ] Data file creation time (at originating instrument)
+  - [ ] Transfer start
+  - [x] Transfer complete
+  - [x] Transfer recorded/ingested
+
+The highest priority data sources for which we want all pieces of information are the four AuxTel and ComCam sources. The file creation times and transfer start times should be supplied by the EFD and the DBB Handoff Manager, respectively.
+
+We do not necessarily need transfer time metrics for BOT.
+
+Action items:
+
+- **Andrew**: The website served from the Integration cluster (https://lsst-lsp-int.ncsa.illinois.edu) is not accessible outside NCSAnet. Investigate alternative k8s clusters.
+- **Eric**: Investigate options for obtaining the remaining metrics.
+
+
 2020/03/19 Meeting
 ------------------------------------
 
