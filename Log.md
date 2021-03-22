@@ -1,6 +1,11 @@
 Log
 ==============================
 
+2020/03/22
+---------------------------------------
+
+There is something wrong with the PersistentVolumes (PVs) that use NFS-mounted GPFS volumes. There is also some problem with PVCs upon recreation not rebinding to PVs to which they were previously bound. While this is being investigated and fixed, we are using an `emptyDir` volume to share the output of the monitor script with the NGINX webserver that is serving the results at `https://lsst-lsp-int.ncsa.illinois.edu/transfer-ingest-monitor/auxTel`.
+
 2020/03/19
 ---------------------------------------
 
