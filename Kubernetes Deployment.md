@@ -45,3 +45,12 @@ Secrets
 ----------------------
 
 Secrets are manually generated until something like Vault is available. See `secrets.sample` for details.
+
+Persistent volumes
+----------------------
+
+There is a problem with persistent volumes on the NCSA Integration cluster that prevents PVCs from rebinding to PVs. If you use the Retain reclaim policy, a new PVC (that can be created when Helm uninstalls and reinstalls a chart, for example) cannot bind to the PV. If you set the Delete or Recycle policy, the files stored in the PV are deleted when the PVC is deleted. For this reason, PVs are created completely by the Kubernetes cluster admin, and the app PVCs are manually created using 
+```
+kubectl apply -n lsst-dm -f charts/transfer-ingest-monitor/persistence.yaml 
+```
+and are then left untouched unless necessary, because the cluster admin must then recreate the PVs manually.

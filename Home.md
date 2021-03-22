@@ -7,8 +7,8 @@ Goals and issues
 -----------------------------------
 
 - Sources of truth
-  - EFD (Engineering Facilities Database) should have a record of observations occurring and should now be replicated to NCSA with a low latency (reportedly it is seconds) it should be possible to use the EFD as a source of truth for observations being made.
-  - DBBM
+  - [NCSA Stable EFD (Engineering Facilities Database)](https://sqr-034.lsst.io/#ncsa-stable-efd) at `lsst-influxdb-efd.ncsa.illinois.edu`
+  - DBB Endpoint Manager DB (part of the Consolidated Database)
 
 - Is the method of determining data ingestion sustainable/scalable?
 
