@@ -31,7 +31,7 @@ We do not necessarily need transfer time metrics for BOT.
 Action items:
 
 - **Andrew**: The website served from the Integration cluster (https://lsst-lsp-int.ncsa.illinois.edu) is not accessible outside NCSAnet. Investigate alternative k8s clusters.
-- **Eric**: Investigate options for obtaining the remaining metrics.
+- **Eric**: Investigate options for obtaining the remaining metrics. Use the EFD Python client as described below in the **2020/03/19 Meeting** notes.
 
 
 2020/03/19 Meeting
