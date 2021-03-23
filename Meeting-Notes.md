@@ -7,7 +7,6 @@ Meeting Notes
 Instrument data sources (ordered by descending priority):
 
 * AuxTel (summit)
-  * CCS
   * Archiver
 * ComCam (base)
   * CCS
@@ -15,8 +14,6 @@ Instrument data sources (ordered by descending priority):
 * BOT (SLAC)
 * AuxTel_NCSA (test stand)
 * ComCam_NCSA (test stand)
-
-The DBB Endpoint Manager at NCSA records arrival and ingest info from all sources except for AuxTel:CCS and ComCam:CCS.
 
 - Desired metrics:
   - [ ] Data file creation time (at originating instrument)
