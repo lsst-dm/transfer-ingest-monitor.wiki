@@ -50,8 +50,37 @@ The deployment is packaged as Helm charts. For the Integration cluster, the `tra
 Secrets
 ----------------------
 
-Secrets are manually generated until something like Vault is available. See `secrets.sample` for details.
+Secrets are manually generated until something like Vault is available. Use the helper script `/scripts/secret_generator/generate_secret.py` to generate a Kubernetes Secret manifest file from a list of input files to be converted:
 
+```
+$ python generate_secret.py -h
+usage: generate_secret.py [-h] [--name [NAME]] [--output [OUTPUT]] file [file ...]
+
+Convert a list of files into a Kubernetes Secret.
+
+positional arguments:
+  file               a file to add to the secret
+
+optional arguments:
+  -h, --help         show this help message and exit
+  --name [NAME]      name of secret
+  --output [OUTPUT]  output file
+
+$ python generate_secret.py pgpass --name pgpass --output pgpass.secret.yaml
+```
+
+Then apply the manifest to the namespace:
+
+```
+cat pgpass.secret.yaml | kubectl -n $NAMESPACE apply -f -
+```
+
+Or if you want to be fancy you can pipe the output directly:
+```
+$ python3 generate_secret.py --name pgpass /path/to/pgpass/file | kubectl -n $NAMESPACE apply -f -
+secret/pgpass configured
+```
+  
 Persistent volumes
 ----------------------
 
