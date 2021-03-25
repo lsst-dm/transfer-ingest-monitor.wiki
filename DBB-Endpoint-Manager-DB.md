@@ -1,3 +1,9 @@
+DBB Endpoint Manager DB
+====================================================
+
+Database connection and basics
+------------------------------------------------
+
 Connect to the postgres DB:
 
 ```
@@ -72,6 +78,45 @@ Referenced by:
 
 ```
 
+AuxTel
+---------------------------------------------
+
+```
+lsstdb1=> \d obs_auxtel_arc_files
+                                       Table "dbbbm.obs_auxtel_arc_files"
+   Column   |           Type           | Collation | Nullable |                     Default                      
+------------+--------------------------+-----------+----------+--------------------------------------------------
+ id         | bigint                   |           | not null | nextval('obs_auxtel_arc_files_id_seq'::regclass)
+ relpath    | character varying(255)   |           | not null | 
+ filename   | character varying(255)   |           | not null | 
+ checksum   | character varying(128)   |           | not null | 
+ added_on   | timestamp with time zone |           | not null | 
+ size_bytes | bigint                   |           | not null | '-1'::integer
+Indexes:
+    "obs_auxtel_arc_files_pkey" PRIMARY KEY, btree (id)
+    "obs_auxtel_arc_files_checksum_filename_key" UNIQUE CONSTRAINT, btree (checksum, filename)
+Referenced by:
+    TABLE "obs_auxtel_arc_gen2_file_events" CONSTRAINT "obs_auxtel_arc_gen2_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES obs_auxtel_arc_files(id)
+    TABLE "obs_auxtel_arc_gen3_file_events" CONSTRAINT "obs_auxtel_arc_gen3_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES obs_auxtel_arc_files(id)
+    TABLE "obs_latiss_arc_gen3_file_events" CONSTRAINT "obs_lattis_arc_gen3_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES obs_auxtel_arc_files(id)
+
+lsstdb1=> \d obs_auxtel_arc_gen3_file_events
+              Table "dbbbm.obs_auxtel_arc_gen3_file_events"
+   Column    |           Type           | Collation | Nullable | Default 
+-------------+--------------------------+-----------+----------+---------
+ ingest_ver  | character varying(32)    |           |          | 
+ start_time  | timestamp with time zone |           | not null | 
+ duration    | interval                 |           |          | 
+ err_message | text                     |           |          | 
+ status      | event                    |           |          | 
+ files_id    | bigint                   |           | not null | 
+Indexes:
+    "obs_auxtel_arc_gen3_file_events_pkey" PRIMARY KEY, btree (files_id, start_time)
+Foreign-key constraints:
+    "obs_auxtel_arc_gen3_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES obs_auxtel_arc_files(id)
+
+```
+
 Describe the schema of multiple tables:
 ```
 lsstdb1=> SELECT 
@@ -96,4 +141,37 @@ WHERE
  nts_comcam_files | checksum    | character varying
  nts_comcam_files | added_on    | timestamp with time zone
  nts_comcam_files | size_bytes  | bigint
+```
+
+Extract file information from multiple tables:
+```
+lsstdb1=> select relpath,filename,added_on from obs_auxtel_arc_files limit 5;
+  relpath   |             filename             |           added_on            
+------------+----------------------------------+-------------------------------
+ 2021-02-02 | AT_O_20210202_000011-R00S00.fits | 2021-02-02 06:05:39.532085-06
+ 2021-02-02 | AT_O_20210202_000012-R00S00.fits | 2021-02-02 06:06:09.757012-06
+ 2021-02-02 | AT_O_20210202_000013-R00S00.fits | 2021-02-02 06:06:44.983658-06
+ 2021-02-02 | AT_O_20210202_000014-R00S00.fits | 2021-02-02 06:07:19.215105-06
+ 2021-02-02 | AT_O_20210202_000015-R00S00.fits | 2021-02-02 06:07:58.442813-06
+(5 rows)
+
+lsstdb1=> select start_time,duration,status from obs_auxtel_arc_gen3_file_events limit 5;
+          start_time           | duration | status  
+-------------------------------+----------+---------
+ 2021-01-14 19:40:47.190426-06 |          | UNTRIED
+ 2021-01-14 19:40:47.191476-06 |          | UNTRIED
+ 2021-01-14 19:40:47.191507-06 |          | UNTRIED
+ 2021-01-14 19:40:47.202524-06 |          | PENDING
+ 2021-01-14 19:40:47.202599-06 |          | PENDING
+(5 rows)
+
+lsstdb1=> select f.relpath,f.filename,f.added_on,e.start_time,e.status from obs_auxtel_arc_files f left join obs_auxtel_arc_gen3_file_events e on f.id = e.files_id limit 5;
+  relpath   |             filename              |           added_on            |          start_time           | status  
+------------+-----------------------------------+-------------------------------+-------------------------------+---------
+ 2020-10-30 | AT_O_20201030_000004--R00S00.fits | 2021-01-12 11:08:24.6836-06   | 2021-01-14 19:40:47.190426-06 | UNTRIED
+ 2020-10-30 | AT_O_20201030_000004--R00S00.fits | 2021-01-12 11:08:24.6836-06   | 2021-01-14 19:40:47.202634-06 | PENDING
+ 2020-10-30 | AT_O_20201030_000004--R00S00.fits | 2021-01-12 11:08:24.6836-06   | 2021-01-14 19:40:54.645013-06 | SUCCESS
+ 2020-10-30 | AT_O_20201030_000006--R00S00.fits | 2021-01-12 11:08:24.840463-06 | 2021-01-14 19:40:47.191476-06 | UNTRIED
+ 2020-10-30 | AT_O_20201030_000006--R00S00.fits | 2021-01-12 11:08:24.840463-06 | 2021-01-14 19:40:47.202599-06 | PENDING
+(5 rows)
 ```

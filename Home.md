@@ -25,3 +25,26 @@ Links
 * https://confluence.lsstcorp.org/pages/viewpage.action?spaceKey=~emorganson&title=File+Transfer+and+Ingest+Pages
 * https://confluence.lsstcorp.org/display/DM/Data+Transfer+to+the+LDF
 * https://dmtn-154.lsst.io/
+
+Sources of information
+-----------------------------------
+
+- Original file creation times
+  - AuxTel, ComCam:
+    - NCSA Stable EFD
+      https://lsst-influxdb-efd.ncsa.illinois.edu
+  - others:
+    - UNKNOWN
+
+- Transfer times and durations from Handoff Manager to Endpoint Manager
+  - AuxTel:
+    - Handoff Manager DB: atarchiver.cp.lsst.org
+  - ComCam:
+    - Handoff Manager DB: comcam-arctl01.cp.lsst.org
+  - others:
+    - Not applicable
+    
+- File ingest times and durations
+  - all:
+    - Consolidated database
+      lsst-pg-prod1.ncsa.illinois.edu
