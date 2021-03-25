@@ -1,3 +1,56 @@
+Sources of information
+====================================================
+
+- Original file creation times
+  - AuxTel, ComCam:
+    - NCSA Stable EFD
+      `https://lsst-influxdb-efd.ncsa.illinois.edu`
+  - others:
+    - UNKNOWN
+
+- Transfer times and durations from Handoff Manager to Endpoint Manager
+  - AuxTel:
+    - Handoff Manager DB: `atarchiver.cp.lsst.org`
+  - ComCam:
+    - Handoff Manager DB: `comcam-arctl01.cp.lsst.org`
+  - others:
+    - Not applicable
+    
+- File ingest times and durations
+  - all:
+    - Consolidated database
+      `lsst-pg-prod1.ncsa.illinois.edu`
+      
+DBB Handoff Manager DB
+====================================================
+
+For efficiency reasons, the handoff manager transfers file in batches. Here's how the table for capturing various batch metrics looks like:
+```
+                         Table "auxtel.transfer_batches"
+       Column        |           Type           | Collation | Nullable | Default 
+---------------------+--------------------------+-----------+----------+---------
+ id                  | integer                  |           | not null | 
+ pre_start_time      | timestamp with time zone |           | not null | 
+ pre_duration        | timestamp with time zone |           | not null | 
+ trans_start_time    | timestamp with time zone |           |          | 
+ trans_duration      | timestamp with time zone |           |          | 
+ post_start_time     | timestamp with time zone |           |          | 
+ post_duration       | timestamp with time zone |           |          | 
+ size_bytes          | integer                  |           |          | 
+ rate_mbytes_per_sec | numeric                  |           |          | 
+ status              | integer                  |           | not null | 
+ err_msg             | text                     |           |          | 
+```
+
+Batches vary in size, but you can easily find out how many files was transferred in a given batch.
+- `pre_` columns show beginning and duration of any actions that needed to be performed on the remote/endpoint site prior to transfer itself (e.g. creation of the required subdirectory)
+- `trans_` columns show the beginning and duration of transfer.
+- `post_` columns show the beginning and duration of any action that needed to be performed after a batch was transferred (e.g. moving files from the staging area to the storage area).
+- `size_bytes` is the size of the batch
+- `rate_` is the transfer rate in MB/s
+- `status` is the exist status of the last command executed on the remote/endpoint site (0 if everything went fine, non-zero otherwise)
+- `err_msg` is the error (if any) of the last command executed on the remote/endpoint site.
+
 DBB Endpoint Manager DB
 ====================================================
 
@@ -175,3 +228,30 @@ lsstdb1=> select f.relpath,f.filename,f.added_on,e.start_time,e.status from obs_
  2020-10-30 | AT_O_20201030_000006--R00S00.fits | 2021-01-12 11:08:24.840463-06 | 2021-01-14 19:40:47.202599-06 | PENDING
 (5 rows)
 ```
+
+Schema description:
+
+- `id` is a unique integer file number (starting at 1 or 0 for the first file),
+- `relpath` is the path relative to the storage directory (generally a directory in date format like 2021-03-12)
+- `filename` is the filename
+- `checksum` is the checksum from the file transfer
+- `added_on` is a time point when the manager created the database record for a given file; a "discovery time" if you will. Generally, it may have little in common with any of the file timestamps.
+- `size_bytes` is file size
+- `ingest_ver` is a software version
+- `start_time` is the time point when an event started. Usually, there are three events for each file:
+    1. file was added to the "waiting list", status UNTRIED;
+    2. file was selected for ingestion, status: PENDING;
+    3. ingest attempt was made, status can be either SUCCESS, FAILURE, or UNKNOWN.
+    Each event is timed individually.
+- `status` is the result of ingest attempt (we want SUCCESS)
+- `duration` is how long the ingestion took (usually negligible)
+- `err_message` only exists for failures
+- `files_id` matches the id from the previous
+
+
+NCSA Stable EFD
+====================================================
+
+We can query the [production/stable EFD InfuxDB API](https://lsst-influxdb-efd.ncsa.illinois.edu) using the [EFD Python client](https://efd-client.lsst.io/). Examples of how to use this Python package are [found in the lsst-sqre/notebook-demo repo](https://github.com/lsst-sqre/notebook-demo/tree/master/efd_examples).
+
+We can use the [Chronograf web interface](https://lsst-chronograf-efd.ncsa.illinois.edu) to browse the data in the EFD as we develop the queries necessary for the monitoring system. The [Hearbeats](https://lsst-chronograf-efd.ncsa.illinois.edu/sources/1/dashboards/52?refresh=Paused&lower=now%28%29%20-%2015m) dashboard displays what subsystems data are being transferred.
