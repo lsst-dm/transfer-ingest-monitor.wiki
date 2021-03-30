@@ -89,3 +89,8 @@ There is a problem with persistent volumes on the NCSA Integration cluster that 
 kubectl apply -n lsst-dm -f charts/transfer-ingest-monitor/persistence.yaml 
 ```
 and are then left untouched unless necessary, because the cluster admin must then recreate the PVs manually.
+
+Development mode
+----------------------
+
+In the `values.yaml` there is a parameter `devMode` which, when set to `true`, will deploy a static `transfer-ingest-monitor` pod as well as a `debugger` pod that runs the `postgres:latest` image for troubleshooting postgres database issues and manually querying tables. The `src/transfer-ingest-monitor/k8s_sync_scripts.sh` script can be used to sync code to the running `transfer-ingest-monitor` container for rapid remote code iteration.
