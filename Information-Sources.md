@@ -79,6 +79,13 @@ lsstdb1=> select filename,size_bytes from nts_auxtel_files limit 3;
 
 ```
 
+You may need to first set the path to `dbbbm` before seeing tables:
+
+```
+lsstdb1=> SET search_path TO dbbbm;
+SET
+```
+
 List the tables:
 
 ```
@@ -169,6 +176,45 @@ Foreign-key constraints:
     "obs_auxtel_arc_gen3_file_events_files_id_fkey" FOREIGN KEY (files_id) REFERENCES obs_auxtel_arc_files(id)
 
 ```
+
+Examples of AuxTel table records:
+
+```
+
+lsstdb1=> select * from obs_auxtel_ccs_files order by added_on desc limit 2;
+-[ RECORD 1 ]--------------------------------------------------------------------------------------------------------------------------------
+id         | 5259
+relpath    | mcm/20191119
+filename   | AT_O_20191119_000001.fits
+checksum   | 7f133d7d4854eb9547965d68bbb53ec06f39b8cb9514393ccfb898946a4bde0cedb2f2a25fdbb893a8d2765991453f07dd503c4838ae9435efcc6f1747e922fb
+added_on   | 2021-03-22 13:21:58.173252-05
+size_bytes | 75677760
+-[ RECORD 2 ]--------------------------------------------------------------------------------------------------------------------------------
+id         | 5258
+relpath    | mcm/20190309
+filename   | AT_O_20190309_000003.fits
+checksum   | bbb21ba433e4023ac2b07ebf0c2d64c0dba3506bc8a2143f75c4bea31e365e2f07cd4b1b5d2de2aae789814f7112558ca8cf079cbc265571e64440b471c5a4bc
+added_on   | 2021-03-22 13:21:57.852902-05
+size_bytes | 75677760
+
+
+lsstdb1=> select * from obs_auxtel_ccs_gen3_file_events limit 2;
+-[ RECORD 1 ]---------------------------
+ingest_ver  | 
+start_time  | 2021-03-22 13:48:12.965-05
+duration    | 
+err_message | 
+status      | DEFERRED
+files_id    | 1
+-[ RECORD 2 ]---------------------------
+ingest_ver  | 
+start_time  | 2021-03-22 13:48:12.965-05
+duration    | 
+err_message | 
+status      | DEFERRED
+files_id    | 2
+```
+
 
 Describe the schema of multiple tables:
 ```
