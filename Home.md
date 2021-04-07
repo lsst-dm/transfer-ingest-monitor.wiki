@@ -18,6 +18,8 @@ Goals and issues
   - Each instrument creates different numbers and type of files for each data acquisition event. Viewing details about each requires a flexible rendering design on webpages.
   - Incorporate plots of metrics in addition to tables and text visualizations.
 
+- Display transfers that have started and are in progress but have not yet completed.
+
 Links
 -----------------------------------
 
