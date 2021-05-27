@@ -50,7 +50,7 @@ The deployment is packaged as Helm charts. For the Integration cluster, the `tra
 Secrets
 ----------------------
 
-Secrets are manually generated until something like Vault is available. Use the helper script `/scripts/secret_generator/generate_secret.py` to generate a Kubernetes Secret manifest file from a list of input files to be converted:
+Use the helper script `/scripts/secret_generator/generate_secret.py` to generate a Kubernetes Secret manifest file from a list of input files to be converted:
 
 ```
 $ python generate_secret.py -h
@@ -80,7 +80,33 @@ Or if you want to be fancy you can pipe the output directly:
 $ python3 generate_secret.py --name pgpass /path/to/pgpass/file | kubectl -n $NAMESPACE apply -f -
 secret/pgpass configured
 ```
-  
+
+There is a centralized Vault instance running at `vault.lsst.codes` that can be used to store secrets. Run the 
+
+```
+manninga@darkmatter$ docker run -it vault sh
+/ # export VAULT_ADDR=vault.lsst.codes
+/ # vault login ************
+Success! You are now authenticated. 
+...
+
+/ # vault kv get secret/k8s_operator/lsst-lsp-int.ncsa.illinois.edu/nublado
+====== Metadata ======
+Key              Value
+---              -----
+created_time     2021-05-12T23:46:16.86823031Z
+deletion_time    n/a
+destroyed        false
+version          14
+
+================ Data ================
+Key                              Value
+---                              -----
+allowed_groups                   ***********
+...
+```
+
+
 Persistent volumes
 ----------------------
 

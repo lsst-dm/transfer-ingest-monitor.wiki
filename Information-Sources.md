@@ -18,9 +18,8 @@ Sources of information
     
 - File ingest times and durations
   - all:
-    - Consolidated database
-      `lsst-pg-prod1.ncsa.illinois.edu`
-      
+    - Consolidated database:`lsst-pg-prod1.ncsa.illinois.edu`
+
 DBB Handoff Manager DB
 ====================================================
 
