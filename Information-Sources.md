@@ -61,7 +61,7 @@ Connect to the postgres DB:
 ```
 $ psql \
     --host=lsst-pg-prod1.ncsa.illinois.edu \
-    --username=svclsstdbdbbbm \
+    --username=svclsstdb1ro \
     --dbname=lsstdb1
     
 psql (13.2 (Debian 13.2-1.pgdg100+1), server 12.6)
