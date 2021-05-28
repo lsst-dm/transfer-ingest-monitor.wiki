@@ -45,7 +45,10 @@ export KUBECONFIG="$HOME/.kube/config.ncsa-integration.proxy"
 Deployment method
 ------------------------------
 
-The deployment is packaged as Helm charts. For the Integration cluster, the `transfer-ingest-monitor` chart is installed using `helm install` (and some manual `kubectl` commands; see Secrets below) in the `lsst-dm` namespace. For the Sandbox cluster, the `transfer-ingest-monitor-interface` chart is installed via the ArgoCD web GUI at https://lsst-sandbox.ncsa.illinois.edu/argo-cd/ in the `lsst-dm-transfer-ingest-monitor` namespace. Members of the `lsst-dm` GitHub organization can access this deployment interface using the "Log in via GitHub" button.
+The deployment is packaged as two Helm charts for (1) the monitor itself and (2) a publicly accessible webpage.
+
+1. **Integration cluster**: the `transfer-ingest-monitor` chart is installed as an ArgoCD application via [the ArgoCD web GUI](https://lsst-lsp-int.ncsa.illinois.edu/argo-cd/applications/transfer-ingest-monitor) in the `lsst-dm` namespace. 
+2. **Sandbox cluster**: the `transfer-ingest-monitor-interface` chart is installed via [the ArgoCD web GUI](https://lsst-sandbox.ncsa.illinois.edu/argo-cd/) in the `lsst-dm-transfer-ingest-monitor` namespace. Members of the `lsst-dm` GitHub organization can access this deployment interface using the "Log in via GitHub" button.
 
 Secrets
 ----------------------
@@ -105,7 +108,6 @@ Key                              Value
 allowed_groups                   ***********
 ...
 ```
-
 
 Persistent volumes
 ----------------------
