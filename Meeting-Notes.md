@@ -1,6 +1,19 @@
 Meeting Notes
 ====================================
 
+2021/07/07 Meeting
+------------------------------------
+
+Steve provided lots of useful information about what information we should use from the EFD tables, as well as clear explanations of the differences between the CCS and Archiver readout systems.
+
+
+2021/06/21 Meeting
+------------------------------------
+
+- Info gathering algorithm: Instead of using the `imageInOODS` table, use at the additional description and status code columns in `logevent_imageRetrievalForArchiving` 
+- Although we have the potential option to periodically copy a snapshot of the handoff manager SQLite database file, it is not trivial work to set up, and so for now we will use the sources at our disposal.
+- Since we do not have as much source information about the CCS data sources, separate these from Archiver sources on the monitor webpage and ensure it is understood that the CCS information is less complete. Consider dropping CCS source reporting entirely. This also bypasses for now the C-controller and O-controller related issues.
+
 2020/03/22 Meeting
 ------------------------------------
 
