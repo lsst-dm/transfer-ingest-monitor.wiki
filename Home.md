@@ -32,7 +32,7 @@ The monitor database and [website](https://lsst-sandbox.ncsa.illinois.edu/transf
 The method for obtaining image data and file transfer and ingest information is as follows:
 
 1. The EFD table relevant to the data source (see sources of truth above) is queried to obtain image metadata.
-2. The consolidated database is queried for information about transferred files and their ingest status into both Gen2 and Gen3 Butler repo destinations. These listings are cross-matched with (2) to acquire the creation times where possible.
+2. The consolidated database is queried for information about transferred files and their ingest status into both Gen2 and Gen3 Butler repo destinations. These listings are cross-matched with (1) to acquire the creation times where possible.
 
 The configuration of each data source is specified [in the `values.yaml` file](https://github.com/lsst-dm/transfer-ingest-monitor/blob/master/charts/transfer-ingest-monitor/values.yaml) of the Helm chart defining the deployment. Read more about [Information Sources here](Information-Sources).
 
